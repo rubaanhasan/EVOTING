@@ -5,7 +5,9 @@ import {
   UseGuards,
   BadRequestException,
   Get,
-  Req
+  Req,
+  NotFoundException,
+  Param
 } from "@nestjs/common";
 import { WalletGuard } from "../auth/wallet.guard";
 import { PollService } from "./poll.service";
@@ -55,6 +57,19 @@ export class PollController {
     wallet,
   );
 }
+
+  @Get(":address")
+  getPoll(@Param("address") address: string) {
+    const poll = this.pollStore.getByAddress(address);
+    if (!poll) {
+      throw new NotFoundException("Poll not found");
+    }
+
+    return {
+      ...poll,
+      status: this.pollService.getStatus(poll),
+    };
+  }
 
   @Get("list")
   
