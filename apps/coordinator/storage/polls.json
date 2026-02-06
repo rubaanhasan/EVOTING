@@ -1,0 +1,33 @@
+[
+  {
+    "pollAddress": "0xB7A5bd0345EF1Cc5E66bf61BdeC17D2461fBd968",
+    "title": "oijajas ki ma ki chut",
+    "options": [
+      "yes",
+      "no",
+      "nota"
+    ],
+    "startTime": 1787885880,
+    "endTime": 1787886000
+  },
+  {
+    "pollAddress": "0xeEBe00Ac0756308ac4AaBfD76c05c4F3088B8883",
+    "title": "ojja",
+    "options": [
+      "tt",
+      "tt"
+    ],
+    "startTime": 1770369720,
+    "endTime": 1770369780
+  },
+  {
+    "pollAddress": "0x10C6E9530F1C1AF873a391030a1D9E8ed0630D26",
+    "title": "darshan randiii",
+    "options": [
+      "haiii",
+      "nahiii"
+    ],
+    "startTime": 1771551900,
+    "endTime": 1772239500
+  }
+]

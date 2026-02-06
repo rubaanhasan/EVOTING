@@ -1,0 +1,18 @@
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));await factory.waitForDeployment();await factory.getAddress();
+const PollFactory = await ethers.getContractFactory("PollFactory");
+await factory.getAddress();
+const PollFactory = await ethers.getContractFactory("PollFactory");const factory = await PollFactory.deploy(ethers.parseEther("0.1"));await factory.waitForDeployment();
+const pollAddress = await factory.polls(0);
+await tx.wait();
+);
+  { value: ethers.parseEther("0.1") }
+  Math.floor(Date.now() / 1000) + 3600,  // end in 1 hour
+  Math.floor(Date.now() / 1000) + 5,     // start in 5 sec
+  "Company Election",
+const tx = await factory.connect(creator).createPoll(
+await factory.waitForDeployment();
+);
+  ethers.parseEther("0.1") // demo ETH required
+const factory = await PollFactory.deploy(
+const PollFactory = await ethers.getContractFactory("PollFactory");
+const [creator, voter1, voter2] = await ethers.getSigners();
