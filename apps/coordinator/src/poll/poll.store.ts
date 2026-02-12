@@ -44,7 +44,8 @@ export class PollStore {
       (p) => p.pollAddress.toLowerCase() === address.toLowerCase(),
     );
   }
-    deleteIfOwner(pollAddress: string, wallet: string) {
+
+  deleteIfOwner(pollAddress: string, wallet: string) {
     const polls = this.getAll();
     const poll = polls.find(
         (p) => p.pollAddress === pollAddress,
@@ -64,14 +65,29 @@ export class PollStore {
 
     fs.writeFileSync(this.storePath, JSON.stringify(updated, null, 2));
     return { success: true };
-    }
-    markPublished(pollAddress: string) {
-  const polls = this.getAll();
-  const idx = polls.findIndex(p => p.pollAddress === pollAddress);
-  if (idx === -1) throw new Error("Poll not found");
+  }
 
-  polls[idx].published = true;
-  fs.writeFileSync(this.storePath, JSON.stringify(polls, null, 2));
-  return polls[idx];
-}
+  markPublished(pollAddress: string) {
+    const polls = this.getAll();
+    const idx = polls.findIndex(p => p.pollAddress === pollAddress);
+    if (idx === -1) throw new Error("Poll not found");
+
+    polls[idx].published = true;
+    fs.writeFileSync(this.storePath, JSON.stringify(polls, null, 2));
+    return polls[idx];
+  }
+
+  getStatus(poll: {
+    startTime: number;
+    endTime: number;
+    published: boolean;
+  }) {
+    const now = Math.floor(Date.now() / 1000);
+
+    if (poll.published) return "PUBLISHED";
+    if (now < poll.startTime) return "UPCOMING";
+    if (now >= poll.startTime && now < poll.endTime) return "ACTIVE";
+    return "ENDED";
+  }
+
 }

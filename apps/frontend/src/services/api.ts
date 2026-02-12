@@ -77,6 +77,17 @@ export function createPoll(
 /**
  * Submit or update a vote
  */
+// export function submitVote(
+//   data: {
+//     pollId: string;
+//     aadhaarSecret: string;
+//     option: number;
+//   },
+//   wallet: WalletAuthHeaders,
+// ) {
+//   return apiRequest("/vote/submit", "POST", data, wallet);
+// }
+
 export function submitVote(
   data: {
     pollId: string;
@@ -85,7 +96,7 @@ export function submitVote(
   },
   wallet: WalletAuthHeaders,
 ) {
-  return apiRequest("/vote/submit", "POST", data, wallet);
+  return apiRequest<{ success: boolean }>("/vote/submit", "POST", data, wallet);
 }
 
 /* ------------------------------------------------------------------
@@ -101,27 +112,25 @@ export function publishResults(
   },
   wallet: WalletAuthHeaders,
 ) {
-  return apiRequest<{
-    pollAddress: string;
-    tally: number[];
-    totalVotes: number;
-    transactionHash: string;
-  }>("/result/publish", "POST", data, wallet);
-
-  
-}
-
-export function deletePoll(
-  data: {
-    pollAddress: string;
-  },
-  wallet: WalletAuthHeaders,
-) {
   return apiRequest<{ success: boolean }>(
-    "/poll/delete",
+    "/poll/publish",
     "POST",
     data,
     wallet,
   );
 }
 
+export function fetchResults(pollAddress: string) {
+  return apiRequest<Record<number, number>>(
+    `/poll/${pollAddress}/results`,
+    "GET",
+  );
+}
+export function deletePoll(
+  data: {
+    pollAddress: string;
+  },
+  wallet: WalletAuthHeaders,
+) {
+  return apiRequest<{ success: boolean }>("/poll/delete", "POST", data, wallet);
+}

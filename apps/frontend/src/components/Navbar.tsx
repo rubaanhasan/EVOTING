@@ -1,10 +1,7 @@
+import { Link } from "react-router-dom";
 import { useWallet } from "../context/WalletContext";
 
-export default function Navbar({
-  onNavigate,
-}: {
-  onNavigate: (page: string) => void;
-}) {
+export default function Navbar() {
   const {
     address,
     isConnected,
@@ -16,28 +13,29 @@ export default function Navbar({
     <nav className="w-full border-b border-neutral-800 bg-neutral-950">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Brand */}
-        <div
+        <Link
+          to="/"
           className="cursor-pointer text-lg font-semibold text-white"
-          onClick={() => onNavigate("home")}
         >
           Secure E-Voting
-        </div>
+        </Link>
 
         {/* Navigation (only if connected) */}
         {isConnected && (
           <div className="flex gap-4">
-            <button
-              onClick={() => onNavigate("create")}
+            <Link
+              to="/create"
               className="text-sm text-neutral-300 hover:text-white"
             >
               Create Poll
-            </button>
-            <button
-              onClick={() => onNavigate("polls")}
+            </Link>
+
+            <Link
+              to="/polls"
               className="text-sm text-neutral-300 hover:text-white"
             >
               View Polls
-            </button>
+            </Link>
           </div>
         )}
 

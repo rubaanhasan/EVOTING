@@ -1,6 +1,8 @@
+import { useNavigate } from "react-router-dom";
 import { useWallet } from "../context/WalletContext";
 
-export default function Home({ onNavigate }: { onNavigate: (page: string) => void }) {
+export default function Home() {
+  const navigate = useNavigate();
   const { isConnected, connectWallet } = useWallet();
 
   return (
@@ -24,13 +26,14 @@ export default function Home({ onNavigate }: { onNavigate: (page: string) => voi
       ) : (
         <div className="flex gap-4">
           <button
-            onClick={() => onNavigate("create")}
+            onClick={() => navigate("/create")}
             className="rounded-md border border-neutral-700 px-6 py-3"
           >
             Create Poll
           </button>
+
           <button
-            onClick={() => onNavigate("polls")}
+            onClick={() => navigate("/polls")}
             className="rounded-md bg-white px-6 py-3 text-black"
           >
             View Polls

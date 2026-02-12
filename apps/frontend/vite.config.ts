@@ -7,4 +7,7 @@ export default defineConfig({
     react(),
     tailwindcss(), // 👈 this replaces old postcss setup
   ],
+  resolve: {
+    dedupe: ["react", "react-dom"],
+  },
 });

@@ -65,7 +65,9 @@ export class ResultService {
     const tally = Array(optionCount).fill(0);
 
     for (const vote of latestVotes.values()) {
+      console.log("Decrypting:", vote.encryptedVote);
       const option = this.decryptVote(vote.encryptedVote);
+      console.log("Decoded option:", option);
       tally[option]++;
     }
 

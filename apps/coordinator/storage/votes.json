@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "pollId": "0x10C6E9530F1C1AF873a391030a1D9E8ed0630D26",
+    "nullifier": "a48095884d0c4609811701009c8c276f13ee3fcc71ea8145a1f83e5ea1f0fe52",
+    "encryptedVote": "a54e68bed9ec64bf905e5f4914cb71be:0",
+    "commitment": "06fc919fec53b1ad255e9ec5a7a5ea28b6c332db209ad0d2c41633c4164ad695",
+    "timestamp": 1770854760855
+  },
+  {
+    "pollId": "0x10C6E9530F1C1AF873a391030a1D9E8ed0630D26",
+    "nullifier": "a48095884d0c4609811701009c8c276f13ee3fcc71ea8145a1f83e5ea1f0fe52",
+    "encryptedVote": "fce7f7c2529b99c8dbe71df587187b0d:0",
+    "commitment": "c721a9f24dd12358db343889dde012cc464b9b90c4f4c53b8426e1b11a066f98",
+    "timestamp": 1770854766748
+  },
+  {
+    "pollId": "0x603E1BD79259EbcbAaeD0c83eeC09cA0B89a5bcC",
+    "nullifier": "e70a10d5717f36f18f8b6741497a988b1e07ffbbc8e2dd96d0df5a423263d9cd",
+    "encryptedVote": "d1f86dd6cc6c3930e842cc3c0e877d76:0",
+    "commitment": "fcfd698ff95edcb410c3bb6446b6f2871a3095250a1581bef2d5f5f794b7425d",
+    "timestamp": 1770854908928
+  },
+  {
+    "pollId": "0x603E1BD79259EbcbAaeD0c83eeC09cA0B89a5bcC",
+    "nullifier": "e70a10d5717f36f18f8b6741497a988b1e07ffbbc8e2dd96d0df5a423263d9cd",
+    "encryptedVote": "ef6e555c5b1f0af6347f7a36af937c56:0",
+    "commitment": "a6ce3f50e3b606679d1d48f4b05c7b1594eb533208be582ca44321d57e06ccc6",
+    "timestamp": 1770854913836
+  },
+  {
+    "pollId": "0x603E1BD79259EbcbAaeD0c83eeC09cA0B89a5bcC",
+    "nullifier": "e70a10d5717f36f18f8b6741497a988b1e07ffbbc8e2dd96d0df5a423263d9cd",
+    "encryptedVote": "a9e73ecc81a3ebac4ef10387a3b1a122:0",
+    "commitment": "27d14c20135459b50b54a952cb2500c2d229176b85a8762ebef67ba273e450fa",
+    "timestamp": 1770854929795
+  },
+  {
+    "pollId": "0x86337dDaF2661A069D0DcB5D160585acC2d15E9a",
+    "nullifier": "049f536971a253deea28cb7d9a8a1f665b51db1d4d17b5b20a5f07be3284d2e7",
+    "encryptedVote": "c07eea995a0b195d3907b45411ed72c6:0",
+    "commitment": "42d22ffd41d4f96217fa5662fbf3e79d0c160afa888cb05bfa1da70cb4272267",
+    "timestamp": 1770862607803
+  },
+  {
+    "pollId": "0x86337dDaF2661A069D0DcB5D160585acC2d15E9a",
+    "nullifier": "cbfdbe352e504eee6f05eee542389f1dd1f7e280de2061783247cd25a4e5b95b",
+    "encryptedVote": "e877c1b31d73645080237f06bd73cd4e:0",
+    "commitment": "cbc573791339cdac83edb5f6f2b74c8c0bdccf479cb63b1dc2948611131238db",
+    "timestamp": 1770862625193
+  }
+]

@@ -2,6 +2,8 @@ import { Injectable } from "@nestjs/common";
 import { ethers } from "ethers";
 import { CreatePollDto } from "./poll.dto";
 import { PollStore } from "./poll.store";
+import { VoteStore } from "../vote/vote.store";
+
 
 const PollFactoryArtifact =require("../../abi/PollFactory.json") ;
 
@@ -17,7 +19,7 @@ export class PollService {
   private readonly pollFactory: ethers.Contract;
   
 
-  constructor(private readonly pollStore: PollStore) {
+  constructor(private readonly pollStore: PollStore, private readonly voteStore: VoteStore) {
     /**
      * Blockchain provider
      */
@@ -47,6 +49,56 @@ export class PollService {
   /**
    * Create a new poll on-chain
    */
+
+  async publishResults(
+    pollAddress: string,
+    caller: string,
+  ) {
+    const poll = this.pollStore.getByAddress(pollAddress);
+    if (!poll) {
+      throw new Error("Poll not found");
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+
+    if (now < poll.endTime) {
+      throw new Error("Poll has not ended yet");
+    }
+
+    if (poll.creator !== caller.toLowerCase()) {
+      throw new Error("Only poll creator can publish results");
+    }
+
+    if (poll.published) {
+      throw new Error("Results already published");
+    }
+
+    this.pollStore.markPublished(pollAddress);
+
+    return { success: true };
+  }
+
+  getResults(pollAddress: string) {
+    const poll = this.pollStore.getByAddress(pollAddress);
+
+    if (!poll) {
+      throw new Error("Poll not found");
+    }
+
+    const optionCount = poll.options.length;
+
+    const tally = this.voteStore.computeResults(
+      pollAddress,
+      optionCount,
+    );
+
+    return {
+      pollAddress,
+      tally,
+      totalVotes: tally.reduce((a, b) => a + b, 0),
+    };
+  }
+
 
   async createPoll(dto: CreatePollDto, walletAddress: string,) {
     const { title, startTime, endTime, options } = dto;

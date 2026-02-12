@@ -88,4 +88,26 @@ export class VoteStore {
 
     return latest;
   }
+
+  computeResults(
+    pollId: string,
+    optionCount: number,
+  ): number[] {
+    const latestVotes = this.getLatestVotesForPoll(pollId);
+
+    const tally = Array(optionCount).fill(0);
+
+    for (const vote of latestVotes.values()) {
+      const option = this.decryptVote(vote.encryptedVote);
+      tally[option]++;
+    }
+
+    return tally;
+  }
+
+  private decryptVote(ciphertext: string): number {
+    const [, hexOption] = ciphertext.split(":");
+    return parseInt(hexOption, 16);
+  }
+
 }

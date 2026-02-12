@@ -1,3 +1,32 @@
+await factory.getAddress();
+await factory.waitForDeployment();
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const PollFactory = await ethers.getContractFactory("PollFactory");
+await factory.getPollCount()
+await ethers.provider.getBlockNumber()
+await factory.getAddress();
+await factory.waitForDeployment();
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const PollFactory = await ethers.getContractFactory("PollFactory");
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const PollFactory = await ethers.getContractFactor
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const PollFactory = await ethers.getContractFactor
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const PollFactory = await ethers.getContractFactor
+await factory.getAddress();
+await factory.waitForDeployment();
+factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+const PollFactory = await ethers.getContractFactor
+await factory.getAddress();
+await factory.waitForDeployment();
+const factory = await PollFactory.deploy(ethers.parseEther("0.1"));
+     const PollFactory = await ethers.getContractFactory("PollFactory");
+         '0x5FbDB2315678afecb367f032d93F642f64180aa3'
+     You’ll get something like:
+         await factory.getAddress();
+         ethers.parseEther("0.1")
 const factory = await PollFactory.deploy(ethers.parseEther("0.1"));await factory.waitForDeployment();await factory.getAddress();
 const PollFactory = await ethers.getContractFactory("PollFactory");
 await factory.getAddress();
